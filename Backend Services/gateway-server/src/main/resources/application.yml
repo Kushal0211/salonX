@@ -1,0 +1,50 @@
+server:
+  port: 5000
+
+spring:
+  application:
+    name: gateway-server
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+      routes:
+        - id: SALON-SERVICE
+          uri: lb://SALON-SERVICE
+          predicates:
+            - Path=/salons/**,/api/salons/**,/api/admin/salons/**
+
+        - id: USER-SERVICE
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/auth/**,/api/admin/users/**,/api/users/**,/users/**
+
+        - id: SERVICE-OFFERING-MICROSERVICE
+          uri: lb://SERVICE-OFFERING-MICROSERVICE
+          predicates:
+            - Path=/api/service-offering/**
+
+        - id: CATEGORY-MICROSERVICE
+          uri: lb://CATEGORY-MICROSERVICE
+          predicates:
+            - Path=/api/categories/**
+
+        - id: BOOKING-MICROSERVICE
+          uri: lb://BOOKING-MICROSERVICE
+          predicates:
+            - Path=/api/bookings/**
+
+        - id: PAYMENT-MICROSERVICE
+          uri: lb://PAYMENT-MICROSERVICE
+          predicates:
+            - Path=/api/payments/**
+
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    fetch-registry: true
+    register-with-eureka: true
+    service-url:
+      defaultZone: http://localhost:8070/eureka/

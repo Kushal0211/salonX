@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: Booking-Microservice
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/booking_salon_db
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+server:
+  port: 5005
+
+eureka:
+  instance:
+    preferIpAddress: true
+  client:
+    fetch-registry: true
+    register-with-eureka: true
+    service-url:
+      defaultZone: "http://localhost:8070/eureka"
